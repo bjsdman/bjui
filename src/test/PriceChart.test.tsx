@@ -20,11 +20,13 @@ describe('PriceChart', () => {
     for (let i = 0; i < 6; i += 2) expect(ys[i]).toBe(ys[i + 1]);
   });
 
-  it('marks the lowest price, wherever it comes from', () => {
-    const { rerender } = render(<PriceChart label="History" points={points} until={d('2026-12-27')} />);
+  it('marks the lowest price, and keeps the shape of where it comes from', () => {
+    const { container, rerender } = render(<PriceChart label="History" points={points} until={d('2026-12-27')} />);
     expect(screen.getByText('Lowest, $15.18')).toBeInTheDocument();
+    expect(container.querySelector('circle[data-lowest]')).toBeInTheDocument();
     rerender(<PriceChart label="History" points={points} markers={markers} until={d('2026-12-27')} />);
     expect(screen.getByText('Lowest, $14.50')).toBeInTheDocument();
+    expect(container.querySelector('path[data-lowest]')).toBeInTheDocument();
   });
 
   it('can be read by keyboard, one price at a time', async () => {

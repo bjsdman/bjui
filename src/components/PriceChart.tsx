@@ -185,7 +185,11 @@ export function PriceChart({ label, points, until, markers = [], lineName = 'Pri
           {markers.map((m, i) => (
             <path key={i} d={`M${x(m.at)} ${y(m.value) - 5}l5 5l-5 5l-5 -5Z`} className="fill-primary-950 stroke-primary-200" strokeWidth="2" />
           ))}
-          <circle cx={lowX} cy={y(lowest.value!)} r="5" strokeWidth="2" className="fill-success-400 stroke-primary-950" />
+          {lowest.note === null ? (
+            <circle data-lowest="line" cx={lowX} cy={y(lowest.value!)} r="5" strokeWidth="2" className="fill-success-400 stroke-primary-950" />
+          ) : (
+            <path data-lowest="marker" d={`M${lowX} ${y(lowest.value!) - 6}l6 6l-6 6l-6 -6Z`} strokeWidth="2" className="fill-success-400 stroke-primary-950" />
+          )}
           <text x={lowRight ? lowX + 10 : lowX - 10} y={y(lowest.value!) + 16} textAnchor={lowRight ? 'start' : 'end'} fontSize="13" className="fill-neutral-100">
             Lowest, {money(lowest.value!)}
           </text>

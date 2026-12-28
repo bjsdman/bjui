@@ -63,12 +63,12 @@ export function ListingRow({ swatch, title, meta, note, range, price, unit, tota
         <div className="text-sm text-neutral-400">{meta}</div>
         {note && <div className="text-sm text-warning-400">{note}</div>}
       </div>
-      <div className="order-1 w-24 flex-none text-right sm:order-2 sm:w-28">
+      <div className="order-1 min-w-24 flex-none text-right sm:order-2 sm:min-w-32">
         <div className="text-[22px] font-semibold leading-tight tabular-nums text-neutral-100">
           {price}
           {unit && <span className="text-sm font-normal text-neutral-400">{unit}</span>}
         </div>
-        {total && <div className="text-sm tabular-nums text-neutral-400">{total}</div>}
+        {total && <div className="whitespace-nowrap text-[13px] tabular-nums text-neutral-400 sm:text-sm">{total}</div>}
       </div>
       {range && <div className="order-2 min-w-[150px] flex-[1_1_170px] sm:order-1">{range}</div>}
       {actions && <div className="order-3 flex flex-none gap-1.5">{actions}</div>}
