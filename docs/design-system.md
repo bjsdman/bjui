@@ -297,6 +297,16 @@ Components retain their existing API. Only visual treatment changes.
 - Overlay backdrop: `rgba(8,15,26,0.7)`
 - Width: 360px on lg, 100vw on sm
 - Slide-in transition: 200ms ease-out
+- `closeLabel` names the close button
+
+### 5.7 Catalog components
+
+SegmentedControl, FilterList, ListingRow, PriceRange, PriceChart, Swatch, IconButton. From the filament tracker v2 mockups, approved 2026-12-27.
+
+- A chosen option: `accent-700` background, `neutral-100` text, plus a check mark or `aria-pressed`
+- Verdict text and marks: `success-400` good, `primary-200` fair, `warning-400` wait. Always with words. Contrast asserted in `catalog.test.tsx`
+- Chart line: 2px `accent-300`. Prices from elsewhere: hollow `primary-200` diamonds. Lowest point: `success-400`. Chart text stays in neutral inks
+- Touch targets: 40px or more; icon buttons 44px
 
 ---
 
