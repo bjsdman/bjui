@@ -35,6 +35,8 @@ export interface DrawerProps {
   children: React.ReactNode;
   /** Ref to the element that triggered the drawer — focus returns here on close. */
   triggerRef?: React.RefObject<HTMLElement | null>;
+  /** Accessible name of the close button. */
+  closeLabel?: string;
 }
 
 // Selectors for focusable elements (standard ARIA spec list)
@@ -47,9 +49,10 @@ const FOCUSABLE_SELECTORS = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
-export function Drawer({ open, onClose, title, titleId, children, triggerRef }: DrawerProps) {
+export function Drawer({ open, onClose, title, titleId, children, triggerRef, closeLabel = 'Close activity queue' }: DrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   // ── Body scroll lock ───────────────────────────────────────────────────────
   useEffect(() => {
@@ -70,12 +73,11 @@ export function Drawer({ open, onClose, title, titleId, children, triggerRef }: 
       requestAnimationFrame(() => {
         closeButtonRef.current?.focus();
       });
-    } else {
-      // Return focus to trigger element on close
-      if (triggerRef?.current) {
-        triggerRef.current.focus();
-      }
+    } else if (wasOpen.current) {
+      // Return focus to trigger element on close, but not on first render: that would steal it
+      triggerRef?.current?.focus();
     }
+    wasOpen.current = open;
   }, [open, triggerRef]);
 
   // ── Focus trap ─────────────────────────────────────────────────────────────
@@ -160,9 +162,9 @@ export function Drawer({ open, onClose, title, titleId, children, triggerRef }: 
           <button
             ref={closeButtonRef}
             type="button"
-            aria-label="Close activity queue"
+            aria-label={closeLabel}
             onClick={onClose}
-            className="rounded p-1.5 text-neutral-400 hover:text-neutral-100 hover:bg-primary-800 transition-colors focus:outline-none focus:[outline:2px_solid_#c45c14] focus:outline-offset-2"
+            className="rounded p-1.5 text-neutral-400 hover:text-neutral-100 hover:bg-primary-800 transition-colors focus:outline-2 focus:outline-solid focus:outline-accent-500 focus:outline-offset-2"
           >
             <X size={16} aria-hidden="true" />
           </button>

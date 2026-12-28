@@ -3,8 +3,8 @@
  *
  * Pins the documented contract: dialog semantics, focus in on open and back to the
  * trigger on close, Escape / close button / overlay close, panel clicks don't, Tab
- * trap, body scroll lock. Known defects are listed as todos against their follow-up
- * issue rather than encoded as expected behaviour.
+ * trap, body scroll lock. The three defects of bjsdman/bjui#8 are
+ * fixed and pinned here.
  */
 import { useRef, useState } from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
@@ -185,8 +185,19 @@ describe('Drawer — body scroll lock', () => {
   });
 });
 
-describe('Drawer — known defects (tracked in a follow-up issue, not fixed in #7)', () => {
-  it.todo('does not move focus to the trigger on mount while closed (currently steals focus on page load)');
-  it.todo('close button accessible name is configurable (currently hard-coded "Close activity queue")');
-  it.todo('focus ring uses the accent token, not the retired hex #c45c14');
+describe('Drawer — defects fixed for #8', () => {
+  it('leaves focus alone on first render while closed', () => {
+    render(<Harness />);
+    expect(document.body).toHaveFocus();
+  });
+
+  it('close button accessible name is configurable', () => {
+    render(<Drawer open onClose={() => {}} title="Filters" titleId="t" closeLabel="Close filters">x</Drawer>);
+    expect(screen.getByRole('button', { name: 'Close filters' })).toBeInTheDocument();
+  });
+
+  it('focus ring uses the accent token', () => {
+    render(<Drawer open onClose={() => {}} title="Filters" titleId="t">x</Drawer>);
+    expect(screen.getByRole('button').className).toContain('outline-accent-500');
+  });
 });

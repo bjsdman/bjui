@@ -28,8 +28,13 @@ src/components/
   PageLayout.tsx
   ServiceCard.tsx
   StatusBadge.tsx  — service status pill; optional `tone` (success | warning | error | info | neutral) for non-status uses
-  Drawer.tsx       — right-side modal panel: focus in/out, Tab trap, Escape/overlay close, scroll lock
+  Drawer.tsx       — right-side modal panel: focus in/out, Tab trap, Escape/overlay close, scroll lock; set `closeLabel`
   DataTable.tsx    — sortable, expandable, column-reorderable table (keyboard + drag), excluded-row filter
+  SegmentedControl.tsx — pick one of a few visible options
+  FilterList.tsx   — one filter: options with counts, multi-select, search in long lists
+  ListingRow.tsx   — an item for sale, and PriceRange (a price between lowest and typical)
+  PriceChart.tsx   — price over time as steps, with keyboard readout and table
+  Swatch.tsx, IconButton.tsx
 src/
   index.ts      — public exports (everything consumed by other repos comes from here)
   tailwind/     — shared Tailwind config/preset and tokens.css
